@@ -1,0 +1,22 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pec1-contador
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: pec1-contador
+  template:
+    metadata:
+      labels:
+        app: pec1-contador
+    spec:
+      containers:
+        - name: contador
+          image: pec1-contador:1.0
+          imagePullPolicy: Never
+          command: ["/bin/sh", "-c"]
+          args:
+            - "python /app/contador_1_10.py && exec sleep infinity"
